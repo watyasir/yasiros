@@ -1,5 +1,4 @@
 import { createHash } from "node:crypto";
-import { weekStart } from "@/lib/dashboard/dates";
 import { dayKeyOf, DAY_KEYS, phasesFor, type DayPlan } from "@/lib/day-plan";
 import { addDays } from "@/lib/trackers";
 
@@ -15,24 +14,24 @@ const BYDAY = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"];
  * the next weekday. `cat` keeps one calendar's phases only.
  */
 export function routineEvents(plan: DayPlan, today: string, cat?: string): string[] {
-  // The feed starts this Monday, so a phase's first day is in this week.
-  const monday = weekStart(today);
+  // Read from yesterday so last night's after-midnight phases still land on today; nothing starts before today.
+  const first = addDays(today, -1);
+  const end = addDays(monthEnd(today), 1); // exclusive
   const cuts = new Set<string>();
   for (const p of plan.phases) {
-    if (p.from && p.from > monday) cuts.add(p.from);
-    if (p.until && addDays(p.until, 1) > monday) cuts.add(addDays(p.until, 1));
+    for (const cut of [p.from, p.until && addDays(p.until, 1)]) if (cut && cut > first && cut < end) cuts.add(cut);
   }
-  const starts = [monday, ...[...cuts].sort()];
+  const starts = [first, ...[...cuts].sort()];
 
-  type Group = { start: number; length: number; title: string; detail: string; days: Set<number>; from: string; until: string | null };
+  type Group = { start: number; length: number; title: string; detail: string; days: Set<number>; from: string; until: string };
   const events: Group[] = [];
   const open = new Map<string, Group>();
   starts.forEach((rangeStart, r) => {
-    const rangeEnd = starts[r + 1] ?? null; // exclusive
+    const rangeEnd = starts[r + 1] ?? end; // exclusive
     const seen = new Map<string, Group>();
     for (let i = 0; i < 7; i++) {
       const date = addDays(rangeStart, i);
-      if (rangeEnd && date >= rangeEnd) break;
+      if (date >= rangeEnd) break;
       for (const p of phasesFor(plan, date)) {
         if (cat && p.cal !== cat) continue;
         const day = (DAY_KEYS.indexOf(dayKeyOf(date)) + Math.floor(p.start / 1440)) % 7;
@@ -56,13 +55,14 @@ export function routineEvents(plan: DayPlan, today: string, cat?: string): strin
 
   return events.flatMap((g) => {
     const days = [...g.days].sort((a, b) => a - b);
-    // First matching weekday on or after the range start.
-    let first = g.from;
+    // First matching weekday on or after the range start, never before today.
+    let first = g.from < today ? today : g.from;
     while (!days.includes(DAY_KEYS.indexOf(dayKeyOf(first)))) first = addDays(first, 1);
+    if (first >= g.until) return [];
     const hh = String(Math.floor(g.start / 60)).padStart(2, "0");
     const mm = String(g.start % 60).padStart(2, "0");
     // UNTIL is in UTC: the range's last day at 23:59:59 India time.
-    const until = g.until ? `;UNTIL=${compact(addDays(g.until, -1))}T182959Z` : "";
+    const until = `;UNTIL=${compact(addDays(g.until, -1))}T182959Z`;
     const id = [g.start, g.length, g.title, g.detail, days.join(","), g.from].join("|");
     return event([
       `UID:plan-${createHash("sha1").update(id).digest("hex").slice(0, 16)}@yasiros`,
@@ -73,6 +73,12 @@ export function routineEvents(plan: DayPlan, today: string, cat?: string): strin
       ...description(g.detail),
     ]);
   });
+}
+
+/** "2026-12-09" -> "2026-12-31": the feed shows today up to this day (India dates). */
+export function monthEnd(iso: string): string {
+  const [y, m] = iso.split("-").map(Number);
+  return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
 }
 
 export function event(body: string[]): string[] {

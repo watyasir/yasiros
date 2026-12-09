@@ -1,5 +1,5 @@
 import { CALENDARS } from "@/lib/calendar";
-import { compact, description, escape, event, fold, routineEvents } from "@/lib/calendar-feed";
+import { compact, description, escape, event, fold, monthEnd, routineEvents } from "@/lib/calendar-feed";
 import { parseDayPlan } from "@/lib/day-plan";
 import { ownerClient } from "@/lib/owner";
 import { isShareToken } from "@/lib/share-store";
@@ -43,7 +43,9 @@ export async function GET(request: Request) {
     return new Response("Couldn't read the calendar. Try again.", { status: 500 });
   }
 
+  // Window: today to the month's last day (India time), recomputed per request so past days drop off.
   const today = todayISO();
+  const last = monthEnd(today);
   // On-hold tasks (their own start date, or their goal's, still ahead) join the feed on that day.
   const shown = tasks.data!.map((t) => ({ ...t, start: t.start_date ?? null, goalId: t.goal_id ?? null }));
   const held = heldTasks(shown, goals.data.map((g) => ({ id: g.id, start: g.start_date })), today);
@@ -69,7 +71,7 @@ export async function GET(request: Request) {
     "END:STANDARD",
     "END:VTIMEZONE",
     ...(parsed?.ok && cat?.key !== "tasks" ? routineEvents(parsed.plan, today, cat?.key) : []),
-    ...(cat && cat.key !== "tasks" ? [] : shown.filter((t) => !held.has(t.id))).map((t) => {
+    ...(cat && cat.key !== "tasks" ? [] : shown.filter((t) => !held.has(t.id) && t.due_date >= today && t.due_date <= last)).map((t) => {
       const due = t.due_date;
       return event([
         `UID:task-${t.id}@yasiros`,
