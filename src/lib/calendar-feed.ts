@@ -23,7 +23,7 @@ export function routineEvents(plan: DayPlan, today: string, cat?: string): strin
   }
   const starts = [first, ...[...cuts].sort()];
 
-  type Group = { start: number; length: number; title: string; detail: string; days: Set<number>; from: string; until: string };
+  type Group = { start: number; carry: number; length: number; title: string; detail: string; days: Set<number>; from: string; until: string };
   const events: Group[] = [];
   const open = new Map<string, Group>();
   starts.forEach((rangeStart, r) => {
@@ -35,8 +35,9 @@ export function routineEvents(plan: DayPlan, today: string, cat?: string): strin
       for (const p of phasesFor(plan, date)) {
         if (cat && p.cal !== cat) continue;
         const day = (DAY_KEYS.indexOf(dayKeyOf(date)) + Math.floor(p.start / 1440)) % 7;
-        const id = [p.start % 1440, p.end - p.start, p.title, p.detail].join("|");
-        const g = seen.get(id) ?? { start: p.start % 1440, length: p.end - p.start, title: p.title, detail: p.detail, days: new Set<number>(), from: rangeStart, until: rangeEnd };
+        const carry = Math.floor(p.start / 1440);
+        const id = [p.start % 1440, carry, p.end - p.start, p.title, p.detail].join("|");
+        const g = seen.get(id) ?? { start: p.start % 1440, carry, length: p.end - p.start, title: p.title, detail: p.detail, days: new Set<number>(), from: rangeStart, until: rangeEnd };
         g.days.add(day);
         seen.set(id, g);
       }
@@ -58,11 +59,13 @@ export function routineEvents(plan: DayPlan, today: string, cat?: string): strin
     // First matching weekday on or after the range start, never before today.
     let first = g.from < today ? today : g.from;
     while (!days.includes(DAY_KEYS.indexOf(dayKeyOf(first)))) first = addDays(first, 1);
-    if (first >= g.until) return [];
+    // A phase after midnight on a range's last day happens the next morning, still inside the month.
+    const stop = g.carry && g.until < end ? addDays(g.until, 1) : g.until;
+    if (first >= stop) return [];
     const hh = String(Math.floor(g.start / 60)).padStart(2, "0");
     const mm = String(g.start % 60).padStart(2, "0");
-    // UNTIL is in UTC: the range's last day at 23:59:59 India time.
-    const until = `;UNTIL=${compact(addDays(g.until, -1))}T182959Z`;
+    // UNTIL is in UTC: the last day at 23:59:59 India time.
+    const until = `;UNTIL=${compact(addDays(stop, -1))}T182959Z`;
     const id = [g.start, g.length, g.title, g.detail, days.join(","), g.from].join("|");
     return event([
       `UID:plan-${createHash("sha1").update(id).digest("hex").slice(0, 16)}@yasiros`,

@@ -468,3 +468,17 @@ How the Winter Arc Dashboard was built, session by session, by directing Claude 
 **What Yasir had to do himself:** Nothing.
 **Screenshot to take:** Work page with the "· N open" counts on the cards and the matching number on the tab.
 **Next:** nothing open from this pass.
+
+
+## Session 29 — 9 + 18 Dec 2026 — Calendar feeds: this month only, shift weeks
+**Goal:** The calendar feeds shouldn't show old days or next month, and Decko's routine shouldn't sit on top of the new EXL shifts.
+**What I asked Claude Code to do:** "Only show events from today to the end of this month in every Decko feed. Add the EXL shifts to Apple Calendar and move any routine block that clashes with a shift."
+**What got built:**
+- Every feed (`Decko` and each `Decko · <name>`) now shows only today up to the month's last day, India time, recomputed on every request (commit 3497b94, 9 Dec).
+- 18 Dec fix: a block after midnight on the last day of a date range (lights out after the last shift of a run) was cut off by the repeat's end date; it now shows the next morning, still never past the month's end.
+- Day plan (data, via `POST /api/day-plan`, not in the repo): 9–13 Dec and 18 Dec–1 Jan rewritten around the 4:30 PM–1:30 AM shifts. Shift days: wake 9:00, 2 h to settle in, ride 3:50, shift 4:30, ride home 1:30, 7 h sleep. Week-off days get their own plan. Phases that had already ended were removed to stay under the 120-phase limit.
+- Outside components or sites used: none. Apple Calendar's "EXL Shifts" (iCloud) holds the shifts and week offs; it's outside the app.
+**What broke and how we fixed it:** The local `SHARE_TOKEN` no longer matches Vercel's (stored as sensitive, can't be read back), so the live feed couldn't be fetched with it. The feeds were checked by running the deployed feed code on the live plan instead: nothing outside the window, no routine block inside a shift, 7 h sleep after every shift.
+**What Yasir had to do himself:** Nothing.
+**Screenshot to take:** Apple Calendar week view with EXL Shifts next to the Decko feeds, no overlaps.
+**Next:** copy Vercel's `SHARE_TOKEN` into `.env.local` so the live feed can be fetched in checks.

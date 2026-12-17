@@ -22,6 +22,7 @@
 | v10.2 | Section check-ins | ✅ Done (10 Nov 2026) |
 | v10.3 | On-hold goals and tasks | ✅ Done (13 Nov 2026) |
 | — | Fixes: ticked tasks, live Work count, proxy, speed | ✅ Done (14 Nov 2026) |
+| — | Calendar feeds: this month only, shift-week day plans | ✅ Done (9 + 18 Dec 2026) |
 
 ## ▶ Start here (current state, 10 Nov 2026)
 Read this block first; the sections below it are history, oldest first.

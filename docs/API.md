@@ -342,6 +342,7 @@ Nine colour-coded calendars for Apple Calendar, one per `cat`:
 Each feed sets `X-WR-CALNAME` and `X-APPLE-CALENDAR-COLOR`. Subscribe from **/settings → Calendar** (signed in): tap a name to open it as `webcal://`, or copy its link. `/progress` → **Subscribe in Calendar** leads there.
 
 - Phases repeat weekly on their days (India time). Dated phases (`from`/`until`) split the weeks into ranges, and each event repeats only until its range ends (`RRULE … UNTIL`), so an exam-week phase never doubles up with the one it replaces.
+- **Window (9 Dec 2026):** every feed shows only today up to the last day of this month (India time), worked out again on each request, so past days drop off by themselves and nothing from next month shows. Last night's after-midnight phases (e.g. lights out at 1:30) still show on today; a phase after midnight on a range's last day shows the next morning (18 Dec fix), but never past the month's end. Tasks show only when due inside the window.
 - `tasks`: every task with a due date as an all-day event (done ones start with ✓). On-hold tasks (own or goal's start date still ahead) join on their start date.
 - Without `&cat`, the original all-in-one "Decko" feed (everything above in one calendar) keeps working.
 - A wrong token or an unknown `cat` gets `404`. The token is the same one as the /progress share link, so anyone with that link could also read these feeds. The calendar app fetches them again about every hour.
