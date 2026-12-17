@@ -482,3 +482,5 @@ How the Winter Arc Dashboard was built, session by session, by directing Claude 
 **What Yasir had to do himself:** Nothing.
 **Screenshot to take:** Apple Calendar week view with EXL Shifts next to the Decko feeds, no overlaps.
 **Next:** copy Vercel's `SHARE_TOKEN` into `.env.local` so the live feed can be fetched in checks.
+
+**Later on 18 Dec:** the feeds no longer publish shift-category phases (`cal: "shift"`): Yasir's shifts live in his own "EXL Shifts" calendar, and the plan keeps them only so the Overview can show the shift hours. The day plan now covers only 18 Dec–1 Jan: shift days (Sat–Thu, 20–30 Dec) wake 9:00, pack tiffin 3:30, ride 3:50, breaks at 6:30 (15 min), 8:45 (30 min dinner box) and 11:45 PM (15 min), the same offsets as the old 1:30 PM shift's breaks, then ride home at 1:30 and lights out at 2:00 for 7 h. Sundays 20 and 27: Day with Utkarsha 11:30–3:30 PM. Week offs (18, 19, 25, 31 Dec, 1 Jan): no shift, ride, tiffin or break blocks. Nothing after 1 Jan. Checked with the feed code: no two blocks overlap and nothing but breaks sits inside a shift. The Body care card was marked done (list closed 14 Dec).

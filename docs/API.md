@@ -330,7 +330,7 @@ Nine colour-coded calendars for Apple Calendar, one per `cat`:
 | `cat` | Calendar name | Colour |
 |---|---|---|
 | `sleep` | Decko · Sleep | `#7C8CE8` |
-| `shift` | Decko · Shift | `#2BB3A8` |
+| `shift` | Decko · Shift (empty since 18 Dec 2026: shifts live in Yasir's own "EXL Shifts" calendar; shift phases stay in the plan for the Overview's shift line only) | `#2BB3A8` |
 | `breaks` | Decko · Breaks | `#F5C842` |
 | `meals` | Decko · Meals | `#FF9F45` |
 | `gym` | Decko · Gym & walk | `#4CD07D` |

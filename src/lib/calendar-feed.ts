@@ -33,7 +33,8 @@ export function routineEvents(plan: DayPlan, today: string, cat?: string): strin
       const date = addDays(rangeStart, i);
       if (date >= rangeEnd) break;
       for (const p of phasesFor(plan, date)) {
-        if (cat && p.cal !== cat) continue;
+        // Shifts live in Yasir's own "EXL Shifts" calendar; the plan keeps them only for the Overview's shift line.
+        if (p.cal === "shift" || (cat && p.cal !== cat)) continue;
         const day = (DAY_KEYS.indexOf(dayKeyOf(date)) + Math.floor(p.start / 1440)) % 7;
         const carry = Math.floor(p.start / 1440);
         const id = [p.start % 1440, carry, p.end - p.start, p.title, p.detail].join("|");
