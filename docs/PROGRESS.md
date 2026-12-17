@@ -24,7 +24,7 @@
 | — | Fixes: ticked tasks, live Work count, proxy, speed | ✅ Done (14 Nov 2026) |
 | — | Calendar feeds: this month only, shift-week day plans | ✅ Done (9 + 18 Dec 2026) |
 
-## ▶ Start here (current state, 10 Nov 2026)
+## ▶ Start here (current state, 18 Dec 2026)
 Read this block first; the sections below it are history, oldest first.
 
 **What's live** (yasiros.vercel.app, display name "Decko"): v10 Focus on the v9 Playground look. 4 tabs: Overview `/` (Today's 5 things as buttons that each open one check-in section, Next up, Money (one line until a bank has a balance), Winter Arc strip), Health `/health`, Finance `/finance`, Work `/work` (goal cards; on-hold goals and tasks small and grey until their start date); Check-in `/log` (a list of 5 sections + More, each opens the same sheet at `/log?section=<key>`); Settings (themes, season, trackers, calendar feeds, sign-in code, Gallery, share card, Claude's jobs). Every page again under `/demo` on fake data. `/money`, `/board`, `/winter-arc` redirect. No task pop-ups.
@@ -33,6 +33,8 @@ Read this block first; the sections below it are history, oldest first.
 
 **Tasks on the page (14 Nov):** task changes wait in `src/components/dashboard/pendingTasks.ts` until a list read after their save arrives; every save calls `dashboardChanged()` (`src/lib/dashboard/fresh.ts`). "Open" = `openTasks` in `src/lib/tasks.ts` everywhere. Each page passes its own view to `Dashboard`.
 
+**Calendar feeds (18 Dec):** every feed shows only today to the month's last day (India time). Shift phases (`cal: "shift"`) stay in the plan for the Overview's shift line but no feed publishes them: shifts live in Yasir's own iCloud "EXL Shifts" calendar, so "Decko · Shift" is empty. The day plan (data, `POST /api/day-plan`) covers only 18 Dec–1 Jan 2027 and needs a new plan for January once the shifts are known. Backups of earlier plans are not kept in the repo.
+
 **Checks before every push** (GitHub Actions runs them too, `.github/workflows/checks.yml`): `npm run build`, `npm test`, `npm run lint`, `npx tsc --noEmit`, `npx knip`, `npm run contrast`, `npm run privacy-check -- --all`, `npm audit --omit=dev`. Push to `main`, then confirm Vercel is green: `gh api repos/watyasir/yasiros/commits/<sha>/status`.
 
 **Still open**
@@ -40,6 +42,8 @@ Read this block first; the sections below it are history, oldest first.
 - [ ] Yasir, GitHub: two-factor login; Settings → Advanced Security → Dependabot alerts + security updates on; Settings → Rules → ruleset for `main` with only "Restrict deletions" and "Block force pushes" (not "Require a pull request")
 - [ ] Yasir: free uptime monitor (e.g. UptimeRobot) on `https://yasiros.vercel.app/api/health`, every 5 minutes, email alert
 - [ ] Mac session: run `npm run backup` once to confirm it works, then weekly (or as a scheduled task)
+- [ ] Yasir (optional): the `SHARE_TOKEN` in `.env.local` no longer matches Vercel's, which is stored as sensitive and can't be read back, so live feed checks run the feed code on the live plan instead. Fixing it means a new token in both places, and every calendar subscription and the /progress link would need re-adding.
+- [ ] Next Claude session: day plan for January 2027 once the new shifts are in "EXL Shifts".
 - Done 3 Nov: the sign-in email carries a code to type inside the iPhone app (Resend as Supabase's SMTP sender, free plan, test sender to Yasir's own address). Settings → "Sign in on another device" still works too
 
 **Where things are**
