@@ -33,7 +33,7 @@ Read this block first; the sections below it are history, oldest first.
 
 **Tasks on the page (14 Nov):** task changes wait in `src/components/dashboard/pendingTasks.ts` until a list read after their save arrives; every save calls `dashboardChanged()` (`src/lib/dashboard/fresh.ts`). "Open" = `openTasks` in `src/lib/tasks.ts` everywhere. Each page passes its own view to `Dashboard`.
 
-**Calendar feeds (18 Dec):** every feed shows only today to the month's last day (India time). Shift phases (`cal: "shift"`) stay in the plan for the Overview's shift line but no feed publishes them: shifts live in Yasir's own iCloud "EXL Shifts" calendar, so "Decko · Shift" is empty. The day plan (data, `POST /api/day-plan`) covers only 18 Dec–1 Jan 2027 and needs a new plan for January once the shifts are known. Backups of earlier plans are not kept in the repo.
+**Calendar feeds (26 Dec):** every feed shows only today to the month's last day (India time), so finished days drop off by themselves. Shifts are published again in "Decko · Shift" from the plan's `cal: "shift"` phases; Yasir's hand-made "EXL Shifts" calendar is retired because its old shifts never left. The day plan (data, `POST /api/day-plan`) has one block at a time: breaks are in the shift's title, not separate events, and no block is shorter than 30 minutes (Apple Calendar draws shorter ones next to each other). It covers up to 1 Jan 2027 and needs a new plan for January once the shifts are known.
 
 **Checks before every push** (GitHub Actions runs them too, `.github/workflows/checks.yml`): `npm run build`, `npm test`, `npm run lint`, `npx tsc --noEmit`, `npx knip`, `npm run contrast`, `npm run privacy-check -- --all`, `npm audit --omit=dev`. Push to `main`, then confirm Vercel is green: `gh api repos/watyasir/yasiros/commits/<sha>/status`.
 
@@ -43,7 +43,7 @@ Read this block first; the sections below it are history, oldest first.
 - [ ] Yasir: free uptime monitor (e.g. UptimeRobot) on `https://yasiros.vercel.app/api/health`, every 5 minutes, email alert
 - [ ] Mac session: run `npm run backup` once to confirm it works, then weekly (or as a scheduled task)
 - [ ] Yasir (optional): the `SHARE_TOKEN` in `.env.local` no longer matches Vercel's, which is stored as sensitive and can't be read back, so live feed checks run the feed code on the live plan instead. Fixing it means a new token in both places, and every calendar subscription and the /progress link would need re-adding.
-- [ ] Next Claude session: day plan for January 2027 once the new shifts are in "EXL Shifts".
+- [ ] Next Claude session: day plan for January 2027 once the new shifts are known.
 - Done 3 Nov: the sign-in email carries a code to type inside the iPhone app (Resend as Supabase's SMTP sender, free plan, test sender to Yasir's own address). Settings → "Sign in on another device" still works too
 
 **Where things are**

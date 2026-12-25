@@ -484,3 +484,15 @@ How the Winter Arc Dashboard was built, session by session, by directing Claude 
 **Next:** copy Vercel's `SHARE_TOKEN` into `.env.local` so the live feed can be fetched in checks.
 
 **Later on 18 Dec:** the feeds no longer publish shift-category phases (`cal: "shift"`): Yasir's shifts live in his own "EXL Shifts" calendar, and the plan keeps them only so the Overview can show the shift hours. The day plan now covers only 18 Dec–1 Jan: shift days (Sat–Thu, 20–30 Dec) wake 9:00, pack tiffin 3:30, ride 3:50, breaks at 6:30 (15 min), 8:45 (30 min dinner box) and 11:45 PM (15 min), the same offsets as the old 1:30 PM shift's breaks, then ride home at 1:30 and lights out at 2:00 for 7 h. Sundays 20 and 27: Day with Utkarsha 11:30–3:30 PM. Week offs (18, 19, 25, 31 Dec, 1 Jan): no shift, ride, tiffin or break blocks. Nothing after 1 Jan. Checked with the feed code: no two blocks overlap and nothing but breaks sits inside a shift. The Body care card was marked done (list closed 14 Dec).
+
+## Session 30 — 26 Dec 2026 — Calendar: nothing overlaps, old shifts leave
+**Goal:** The calendar feeds the phone widget, so it should show one thing at a time and never keep finished shifts.
+**What I asked Claude to do:** "I don't want anything overlapping, my old shifts are still there, and my night sleep is missing."
+**What got built:**
+- The "Decko · Shift" feed publishes the shifts again, so past shifts drop off like every other block.
+- Sleep or a shift that began before midnight keeps showing on the new day until it ends.
+- Day plan (data): one block at a time, breaks written in the shift's title, blocks of 30 minutes or more.
+**What broke and how we fixed it:** Feeds start at today, so a block that began yesterday evening vanished at midnight and left the night blank. The rest of it is now added from midnight.
+**Checked:** the feed code run on the live plan for 26, 27, 28, 31 Dec and 1 Jan: 0 overlaps, 0 gaps.
+**What Yasir had to do himself:** Nothing.
+**Next:** a January day plan once the shifts are known.

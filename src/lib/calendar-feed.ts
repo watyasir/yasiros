@@ -33,8 +33,7 @@ export function routineEvents(plan: DayPlan, today: string, cat?: string): strin
       const date = addDays(rangeStart, i);
       if (date >= rangeEnd) break;
       for (const p of phasesFor(plan, date)) {
-        // Shifts live in Yasir's own "EXL Shifts" calendar; the plan keeps them only for the Overview's shift line.
-        if (p.cal === "shift" || (cat && p.cal !== cat)) continue;
+        if (cat && p.cal !== cat) continue;
         const day = (DAY_KEYS.indexOf(dayKeyOf(date)) + Math.floor(p.start / 1440)) % 7;
         const carry = Math.floor(p.start / 1440);
         const id = [p.start % 1440, carry, p.end - p.start, p.title, p.detail].join("|");
@@ -55,7 +54,21 @@ export function routineEvents(plan: DayPlan, today: string, cat?: string): strin
     }
   });
 
-  return events.flatMap((g) => {
+  // Last night's phases that began before midnight and still run today (sleep, a late shift): the
+  // weekly events start today at the earliest, so today gets the rest of them, from midnight.
+  const overnight = phasesFor(plan, first)
+    .filter((p) => p.start < 1440 && p.end > 1440 && (!cat || p.cal === cat))
+    .flatMap((p) =>
+      event([
+        `UID:night-${createHash("sha1").update([today, p.start, p.title].join("|")).digest("hex").slice(0, 16)}@yasiros`,
+        `DTSTART;TZID=Asia/Kolkata:${compact(today)}T000000`,
+        `DURATION:PT${p.end - 1440}M`,
+        `SUMMARY:${escape(p.title)}`,
+        ...description(p.detail),
+      ]),
+    );
+
+  const weekly = events.flatMap((g) => {
     const days = [...g.days].sort((a, b) => a - b);
     // First matching weekday on or after the range start, never before today.
     let first = g.from < today ? today : g.from;
@@ -77,6 +90,7 @@ export function routineEvents(plan: DayPlan, today: string, cat?: string): strin
       ...description(g.detail),
     ]);
   });
+  return [...overnight, ...weekly];
 }
 
 /** "2026-12-09" -> "2026-12-31": the feed shows today up to this day (India dates). */
