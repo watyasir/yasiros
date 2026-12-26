@@ -1,5 +1,16 @@
 # Decko (repo: yasiros)
 
+## Direction since 25 Dec 2026 (wins over anything below)
+
+- **Winter Arc is over.** The app is only called Decko. Remove the name and the 90-day season from the page, the code and these docs.
+- **Three parts only:** Work, Finance and Health. Simple enough to understand at a glance. No pop-ups.
+- **Laptop and desktop only**, not the phone. "Mobile first" below no longer counts.
+- **One light look**, calm and professional. No theme switcher.
+- **Design preview first.** No code until Yasir says yes to it.
+- **One place for the work:** the Decko project in the Claude app. Each change gets its own branch, passes every check, and is shown on its Vercel preview link. It goes to `main` (live) only after Yasir says so.
+- **Never break** page addresses, the API, `/demo`, the calendar feeds, the finance task's money updates, or saved data.
+- When a rule below disagrees with this block, fix that rule as part of the work.
+
 **Decko** (repo and code name `yasiros`; the display name since 2 Nov 2026, was "Yasir OS"): a personal life dashboard for Yasir. Only the name people see changed: the repo, the address `yasiros.vercel.app`, every route and every API URL stay as they are (Apple Calendar feeds and the finance task depend on them). Winter Arc is only the 90-day season feature (chip, page, hero), never the product name. One place to see and log health, workouts, body, tasks, goals and money, with a 90-day "Winter Arc" season on top. It is built to keep growing: new areas of life get added as new trackers, without rebuilding the app.
 
 It is also a **public portfolio project**. Yasir is a vibe coder: he directs, prompts and reviews; you write the code. Explain what you did in plain words, not jargon.
@@ -83,6 +94,7 @@ public/
   sw.js           service worker (bump VERSION when icons or cached files change)
 scripts/          privacy-check.mjs (pre-commit + CI), contrast.mjs, backup.mjs (npm run backup)
 .github/          workflows/checks.yml (CI on every push), dependabot.yml
+notes/            private notes and backups (git ignores it: never commit or quote from it)
 docs/
   PROGRESS.md     "Start here" block on top, then the checklist history
   BUILD_LOG.md    what was built each session (portfolio case study material)

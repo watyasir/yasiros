@@ -496,3 +496,10 @@ How the Winter Arc Dashboard was built, session by session, by directing Claude 
 **Checked:** the feed code run on the live plan for 26, 27, 28, 31 Dec and 1 Jan: 0 overlaps, 0 gaps.
 **What Yasir had to do himself:** Nothing.
 **Next:** a January day plan once the shifts are known.
+
+## Session 31 — 26 Dec 2026 — Docs: the new direction comes first
+**Goal:** Old rules (Winter Arc, mobile first, three themes) kept steering new work.
+**What I asked Claude to do:** "These silly mistakes keep happening. Do something about it."
+**What got built:** a "Direction since 25 Dec 2026" block at the top of `CLAUDE.md` that wins over older rules, and `notes/` added to `.gitignore`. No change to the app.
+**What Yasir had to do himself:** Nothing.
+**Next:** the Decko project makes one design preview. No code before a yes.

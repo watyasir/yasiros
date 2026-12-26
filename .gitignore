@@ -43,3 +43,6 @@ next-env.d.ts
 
 # Backups from npm run backup hold personal data: never commit them
 /backups/
+
+# Private Decko notes (gallery key, task backups, history): never commit them
+/notes/
